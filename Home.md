@@ -13,7 +13,19 @@ Laiteasetukset ilmenevät seuraavasta taulukosta:
 
 | Asetus | Arvo |
 |---|---|
-Keskumuisti | 4 GB
+Keskusmuisti | 4 GB
 Ytimet | 4
 Levytila | 60 GB
 Verkkokortti | Host only (VMNet 2)
+
+Käyttöjärjestelmänä on Windows Server 2022 standard.
+
+| Asetus | Arvo
+|---|---|
+Device name | JTAD1
+Processor | Intel(R) Core(TM) i5-9500 CPU @ 3.00GHz   3.00 GHz  (4 processors)
+Installed RAM | 4,00 GB
+Device ID | 218211F6-E347-4415-9230-F2810133F766
+Product ID | 00454-10000-00001-AA205
+System type | 64-bit operating system, x64-based processor
+
