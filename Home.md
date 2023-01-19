@@ -57,4 +57,11 @@ Install-ADDSForest `
 -SysvolPath "C:\Windows\SYSVOL" `
 -Force:$true
 ```
-AD-asennus luo myös DNS-palvelimen siihen lisätään **forwarder**-astukset luokan DNS-palvelimiin
+AD:n palautuksen salasana: Q2werty
+
+AD-asennus luo myös DNS-palvelimen siihen lisätään **forwarder**-astukset luokan DNS-palvelimiin.
+
+Forwarder-palvelimina toimivat Rasekon sisäiset DNS-palvelimet: 10.66.0.3 ja 10.66.0.2
+
+DNS-vyöhykkeet ovat seuraavat:
+
