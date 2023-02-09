@@ -1,4 +1,8 @@
+# Asennushakemistot ja perusasetukset
 
+Seuraavassa koodikatkelmassa on keskeiset oletusasetukset:
+
+```
 Created symlink /etc/systemd/system/multi-user.target.wants/postgresql.service → /lib/systemd/system/postgresql.service.
 Setting up postgresql-14 (14.6-0ubuntu0.22.04.1) ...
 Creating new PostgreSQL cluster 14/main ...
