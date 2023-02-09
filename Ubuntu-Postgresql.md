@@ -72,6 +72,12 @@ local   replication     all
 
 Tietokannan pääkäyttäjälle luotiin tili `pgadministrator` **psql**-komenolla. Komennon suoritus edellytää impersonointia `postgres`-käyttäjäksi: `sudo -i -u postgres`. Tämän jälkeen käynnistetään komentopohjainen sql-tulkki komennolla `psql` Uusi käyttäjätunnus on luotava versio 14:n tukemalla tavalla: `CREATE ROLE pgadministrator PASSWORD 'Q2werty' SUPERUSER INHERIT LOGIN;` Käyttäjänluonnin onnoistumisen voi tarkistaa komellolla `\du`.
 
+## Paikkatietolaajennus PostGIS
+Paikkatietojen käsittelyä vareten asennettiin **PostGIS** 3.2 komennolla `sudo apt install postgis`.
+
 ## Palomuuriasetukset
 Graafinen palomuurin hallintaohjelma ei välttämättä tee liikenteen sallivaa sääntöä oikein. Säännön voi tehdä terminaalista komennolla:
 `sudo ufw allow from 192.168.192.0/24 to any port 5432/tcp`. Terminaalista tehtyjä sääntöjä ei voi muokata graafisesta käyttöliittymästä.
+
+## Webmin-hallinta
+Palveluiden ja käyttäjien hallintaa varten koneeseen on asennettu **Webmin**-hallintasovellus. Asennus on tehty seuraavan ohjeen mukaisesti: https://www.digitalocean.com/community/tutorials/how-to-install-webmin-on-ubuntu-20-04. Sovellus kuuntelee TCP-porttia `10000`.
