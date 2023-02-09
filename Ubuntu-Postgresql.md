@@ -1,5 +1,8 @@
 # Asennushakemistot ja perusasetukset
 
+Palvelimena käytetään versiota 14 **apt** repositoriosta. Asennus suoritetaan komennolla:
+`apt-get install postgresql-14`
+
 Seuraavassa koodikatkelmassa on keskeiset oletusasetukset:
 
 ```
@@ -26,6 +29,10 @@ Data page checksums are disabled.
 
 ## postgresql.conf
 
+Asennuksen jälkeen aktivoidaan kaikki verkkokortit ottamaan vastaan yhteyksiä. Se tehdään muokkaamalla `postgresql.conf`-tiedostoa sopivalla editorilla esim. **nanolla**. Muokkaus on tehtävä pääkäyttäjänä. Asetustiedostot löytyvät hakemistosta `/etc/postgresql/14/main`.
+
+`postgresql.conf`-tiedostoon muutetaan kaikki verkkokortit ja poistetaan kommenttimerkintä pääkäyttäjäyhteyksien määrästä
+
 ```
 listen_addresses = '*'                  # what IP address(es) to listen on;
                                         # comma-separated list of addresses;
@@ -38,6 +45,9 @@ superuser_reserved_connections = 3      # (change requires restart)
 
 ```
 ## pg_hba.conf
+
+Tiedostoon lisätään kaikille käyttäjille pääsy kaikkiin tietokantoihin paikallisesta lähiverkosta `192.168.192.0/24`
+
 ```
 # Database administrative login by Unix domain socket
 local   all             postgres                                peer
