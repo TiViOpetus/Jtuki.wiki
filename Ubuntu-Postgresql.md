@@ -77,7 +77,9 @@ Paikkatietojen käsittelyä vareten asennettiin **PostGIS** 3.2 komennolla `sudo
 
 ## Palomuuriasetukset
 Graafinen palomuurin hallintaohjelma ei välttämättä tee liikenteen sallivaa sääntöä oikein. Säännön voi tehdä terminaalista komennolla:
-`sudo ufw allow from 192.168.192.0/24 to any port 5432/tcp`. Terminaalista tehtyjä sääntöjä ei voi muokata graafisesta käyttöliittymästä.
+`sudo ufw allow from 192.168.192.0/24 to any port 5432/tcp`. Webmin-hallintaa varten lisättiin sääntö: `sudo ufw allow from 192.168.192.0/24 to any port 10000` Terminaalista tehtyjä sääntöjä ei voi muokata graafisesta käyttöliittymästä (Gufw).
+
+
 
 ## Webmin-hallinta
 Palveluiden ja käyttäjien hallintaa varten koneeseen on asennettu **Webmin**-hallintasovellus. Asennus on tehty seuraavan ohjeen mukaisesti: https://www.digitalocean.com/community/tutorials/how-to-install-webmin-on-ubuntu-20-04. Sovellus kuuntelee TCP-porttia `10000`.
