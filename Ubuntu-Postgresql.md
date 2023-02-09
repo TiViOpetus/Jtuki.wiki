@@ -1,7 +1,14 @@
 # Asennushakemistot ja perusasetukset
 
-Palvelimena käytetään versiota 14 **apt** repositoriosta. Asennus suoritetaan komennolla:
-`apt-get install postgresql-14`
+Palvelimena käytetään versiota 15 **apt** repositoriosta. Asennus suoritetaan komennolla:
+skripitin avulla, joka löytyy postgre.org:n sivulta: https://www.postgresql.org/download/linux/ubuntu/
+```
+sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+sudo apt-get update
+sudo apt-get -y install postgresql
+```
+
 
 Seuraavassa koodikatkelmassa on keskeiset oletusasetukset:
 
