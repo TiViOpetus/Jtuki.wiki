@@ -19,7 +19,7 @@ try_files | määritys, minkä nimisiä tiedostoja voidaan käyttää url:n lata
 upstream | välityspalvelinlohko, jonka sisään määritellään taustapalvelimet (backend servers)
 proxy_pass | uudelleenohjauskomento välityspalvelinlohkoon
 
-Seuraavassa esimerkissä on määritelty taustajärjestelmiksi kaksi palvelinta ja paikalliset url-osoitteet:
+Seuraavassa esimerkissä on määritelty taustajärjestelmiksi kaksi palvelinta ja asetettu paikalliset url-osoitteet:
 ```
 # Esiasetusten lataukset
 http {
