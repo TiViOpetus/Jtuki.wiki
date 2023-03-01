@@ -14,7 +14,35 @@ include | kirjaston tai tiedoston lataus osaksi konfiguraatiota, esim. `include 
 listen | kuuntelevan portin määritys, esim. `listen 80`
 root | hakemisto, joka toimii sivuston juurihakemistona, esim. `root /var/sysmaintenance` määrittelee hakemiston, jonka alle sivut on tallennettu
 location | url-määritys, esim. `location /services` määrittelee, mihin hakemistoon http-kysely ohjataan. Staattisessa palvelimessa tämä yleensä yhdistetään root-hakemistoon.
-alias | ohjaus toiseen hakemsitoon location määrityksen yhteydessä
+alias | ohjaus toiseen hakemistoon location määrityksen yhteydessä
+try_files | määritys, minkä nimisiä tiedostoja voidaan käyttää url:n lataamiseen
+upstream | välityspalvelinlohko, jonka sisään määritellään taustapalvelimet (backend servers)
+proxy_pass | uudelleenohjauskomento välityspalvelinlohkoon
+
+```
+upstream backendserver {
+    server 192.168.192.101:8080
+    server 192.168.192.102:8080
+}
+
+server {
+    listen 80;
+    root /var/sysmaintenance;
+
+    location /services {
+        root /var/sysmaintenance;
+        try_files /services/services.html /index.html =404;
+
+    location /contacts {
+        alias /var/sysmaintenance/personell;
+
+    location /geo {
+        proxy_pass http://backendserver;
+    }
+}
+```
+
+
 
 
 
