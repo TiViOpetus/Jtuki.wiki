@@ -41,7 +41,7 @@ http {
         listen 80;
         root /var/sysmaintenance;
     
-        # Ohjaus services-sivulle, etsitään joko services.html tai index.html tiedostoja, 404 virhe, jos ei löydy
+        # Ohjaus services-sivulle, etsitään joko services.html tai index.html tiedostoja, 404-virhe, jos ei löydy
         location /services {
             root /var/sysmaintenance;
             try_files /services/services.html /index.html =404;
