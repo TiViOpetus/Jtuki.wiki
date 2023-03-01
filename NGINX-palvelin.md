@@ -23,15 +23,17 @@ Seuraavassa esimerkissä on määritelty taustajärjestelmiksi kaksi palvelinta 
 ```
 # Esiasetusten lataukset
 http {
-    include    conf/mime.types;
-    include    /etc/nginx/proxy.conf;
-    include    /etc/nginx/fastcgi.conf;
-    index    index.html index.htm index.php;
+    include conf/mime.types;
+    include /etc/nginx/proxy.conf;
+    include /etc/nginx/fastcgi.conf;
+    
+    #Sivun oletusnimivaihtoehdot
+    index index.html index.htm index.php;
 
-    # Taustapalvelimien IP-osoitteet ja porttinumerot
+    # Taustapalvelimina toimivien Apache-palvelimien IP-osoitteet ja porttinumerot
     upstream backendserver {
-        server 192.168.192.101:8080
-        server 192.168.192.102:8080
+        server 192.168.192.65:8080
+        server 192.168.192.70:8080
     }
 
     # Palvelimen asetukset: portti ja juurikansio
