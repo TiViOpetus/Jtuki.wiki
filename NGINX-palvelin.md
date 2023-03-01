@@ -19,23 +19,31 @@ try_files | määritys, minkä nimisiä tiedostoja voidaan käyttää url:n lata
 upstream | välityspalvelinlohko, jonka sisään määritellään taustapalvelimet (backend servers)
 proxy_pass | uudelleenohjauskomento välityspalvelinlohkoon
 
+Seuraavassa esimerkissä on määritelty taustajärjestelmiksi kaksi palvelinta ja paikalliset url-osoitteet:
 ```
+# Taustapalvelimien IP-osoitteet ja porttinumerot
 upstream backendserver {
     server 192.168.192.101:8080
     server 192.168.192.102:8080
 }
 
+# Palvelimen asetukset: portti ja juurikansio
 server {
     listen 80;
     root /var/sysmaintenance;
-
+    
+    # Ohjaus services-sivulle, etsitään joko services.html tai index.html tiedostoja, 404 virhe, jos ei löydy
     location /services {
         root /var/sysmaintenance;
         try_files /services/services.html /index.html =404;
+    }
 
+    # Ohjaus contacts-sivulle, joka sijaitsee personell-hakemistossa, etsitään index.html-tiedostoa
     location /contacts {
         alias /var/sysmaintenance/personell;
+    }
 
+    # Ohjaus taustapalvelimille, jos url-osoitteessa on geo-hakemisto
     location /geo {
         proxy_pass http://backendserver;
     }
