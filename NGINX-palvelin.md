@@ -21,11 +21,13 @@ proxy_pass | uudelleenohjauskomento välityspalvelinlohkoon
 
 Seuraavassa esimerkissä on määritelty taustajärjestelmiksi kaksi palvelinta ja paikalliset url-osoitteet:
 ```
+# Esiasetusten lataukset
 http {
     include    conf/mime.types;
     include    /etc/nginx/proxy.conf;
     include    /etc/nginx/fastcgi.conf;
     index    index.html index.htm index.php;
+
     # Taustapalvelimien IP-osoitteet ja porttinumerot
     upstream backendserver {
         server 192.168.192.101:8080
