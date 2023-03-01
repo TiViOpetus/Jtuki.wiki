@@ -4,3 +4,19 @@ Web-palveluita ja niiden kuormituksen tasausta varten järjestelmään lisättii
 ![NGINX-välityspalvelin](https://github.com/TiViOpetus/Jtuki/blob/main/docs/pictures/NGINX.png)
 
 Organisaation ulkopuolelle näkyväksi web-palvelimeksi määritellään NGINX-palvelin. Palomuurisäännöt mahdollistavat liikenteen koneen **http** ja **https** portteihin. Palvelimelle voidaan sijoittaa yksinkertaisia staattisia www-sivuja. Dynaamiset, esim. tietokantaa käyttävät www-sivut, on sijoitettu kahdelle identtiselle palvelimelle. NXING-palvelin jakaa liikenteen tasan näiden kahden palvelimen välillä, jolloin kumpikaan dynaamisista www-palvelimista ei tukehdu internetistä tuleviin sivupyyntöihin. Suoraa liikennettä internetistä näihin kahteen palvelimeen ei sallita. Tässä ratkaisussa NGINX-palvelin toimii ns. reverse proxy -palvelimena.
+
+## Palvelimen asetuksista
+Palvelimen asetusten osalta tärkein tiedosto on `nginx.conf`. Se määrittelee palvelimen käyttämät hakemistot ja tiedostotyypit sekä käytössä olevat osoitteet ja porttinumerot. Tiedostossa on joukko määreitä (directive), joilla palvelimen toimintaa ohjataan. Seuraavassa taulukossa tärkeimmät määreet:
+
+| Määre | Käyttötarkoitus |
+|---|---|
+include | kirjaston tai tiedoston lataus osaksi konfiguraatiota, esim. `include mime.types` lataa määrityksen erilaisista tunnistettavista tiedostotyypeistä
+listen | kuuntelevan portin määritys, esim. `listen 80`
+root | hakemisto, joka toimii sivuston juurihakemistona, esim. `root /var/sysmaintenance` määrittelee hakemiston, jonka alle sivut on tallennettu
+location | url-määritys, esim. `location /services` määrittelee, mihin hakemistoon http-kysely ohjataan. Staattisessa palvelimessa tämä yleensä yhdistetään root-hakemistoon.
+alias | ohjaus toiseen hakemsitoon location määrityksen yhteydessä
+
+
+
+
+
