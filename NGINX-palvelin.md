@@ -71,11 +71,20 @@ www2 | www root | var/www/html
 www2 | apache2.conf | /etc/apache2/apache2.conf
 www2 | port.conf | /etc/apache2/port.conf
 
-Molemmat palvelimet käyttävät oletus http (80) ja https (443) portteja. Sivustojen ylläpitäjää varten koneisiin asennettiin Webmin-sovellus. Linux Mint 21 -versio vaatii paketin asentamisen lataamalla asennustiedoston erikseen osoitteesta: [https://sourceforge.net/projects/webadmin/files/webmin/2.013/webmin_2.013_all.deb/download?use_mirror=nav](https://sourceforge.net/projects/webadmin/files/webmin/2.013/webmin_2.013_all.deb/download?use_mirror=nav)
+Molemmat palvelimet käyttävät oletus http (80) ja https (443) portteja.
+
+Sivustojen ylläpitäjää varten koneisiin asennettiin Webmin-sovellus. Linux Mint 21 -versio vaatii paketin asentamisen lataamalla asennustiedoston erikseen osoitteesta: [https://sourceforge.net/projects/webadmin/files/webmin/2.013/webmin_2.013_all.deb/download?use_mirror=nav](https://sourceforge.net/projects/webadmin/files/webmin/2.013/webmin_2.013_all.deb/download?use_mirror=nav)
 
 Latauksen jälkeen se asennetaan komennolla `sudo apt-get install ./webmin_2.013_all.deb`
 
+Debian koneeseen webmin asennetaan seuraavasti:
 
+```shell
+apt-get install curl
+curl -o setup-repos.sh https://raw.githubusercontent.com/webmin/webmin/master/setup-repos.sh
+sh setup-repos.sh
+apt-get install webmin
+```
 
 
 
