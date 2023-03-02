@@ -32,14 +32,14 @@ http {
 
     # Taustapalvelimina toimivien Apache-palvelimien IP-osoitteet ja porttinumerot
     upstream backendserver {
-        server 192.168.192.65:8080
-        server 192.168.192.70:8080
+        server 192.168.192.65:80
+        server 192.168.192.70:80
     }
 
     # Palvelimen asetukset: portti ja juurikansio
     server {
         listen 80;
-        root /var/sysmaintenance;
+        root /var/www/sysmaintenance;
     
         # Ohjaus services-sivulle, etsitään joko services.html tai index.html tiedostoja, 404-virhe, jos ei löydy
         location /services {
@@ -71,13 +71,13 @@ www2 | www root | var/www/html
 www2 | apache2.conf | /etc/apache2/apache2.conf
 www2 | port.conf | /etc/apache2/port.conf
 
-Molemmat palvelimet käyttävät oletus http (80) ja https (443) portteja.
+Molemmat palvelimet käyttävät oletus http (80) ja https (443) portteja. Sivustojen ylläpitäjää varten koneisiin asennettiin Webmin-sovellus, joka kuuntelee TCP-porttia 10000.
 
-Sivustojen ylläpitäjää varten koneisiin asennettiin Webmin-sovellus. Linux Mint 21 -versio vaatii paketin asentamisen lataamalla asennustiedoston erikseen osoitteesta: [https://sourceforge.net/projects/webadmin/files/webmin/2.013/webmin_2.013_all.deb/download?use_mirror=nav](https://sourceforge.net/projects/webadmin/files/webmin/2.013/webmin_2.013_all.deb/download?use_mirror=nav)
+Linux Mint 21 -versio vaatii paketin asentamisen lataamalla asennustiedoston erikseen osoitteesta: [https://sourceforge.net/projects/webadmin/files/webmin/2.013/webmin_2.013_all.deb/download?use_mirror=nav](https://sourceforge.net/projects/webadmin/files/webmin/2.013/webmin_2.013_all.deb/download?use_mirror=nav)
 
 Latauksen jälkeen se asennetaan komennolla `sudo apt-get install ./webmin_2.013_all.deb`
 
-Debian koneeseen webmin asennetaan seuraavasti:
+Debian koneeseen webmin asennetaan `root`-käyttäjänä seuraavasti:
 
 ```shell
 apt-get install curl
