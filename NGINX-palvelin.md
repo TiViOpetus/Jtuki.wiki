@@ -59,9 +59,19 @@ http {
     }
 }
 ```
+## Taustapalvelimet
+Kuormituksen tasausta varten luotiin 2 kpl Apache 2 -webpalvelimia. Ensimmäisessä palvelimessa käyttöjärjestelmänä on Debian 11 ja toisessa Linux Mint 21 Vanessa. Apache 2 -palvelinten konfiguraatiotiedostojen ja www root -hakemistojen polut ilmenevät seuraavasta taulukosta:
 
+| Palvelin | Hakemisto tai tiedosto | Polku |
+|---|---|---|
+www1 | www root | var/www/html
+www1 | apache2.conf | /etc/apache2/apache2.conf
+www1 | port.conf | /etc/apache2/port.conf
+www2 | www root | var/www/html
+www2 | apache2.conf | /etc/apache2/apache2.conf
+www2 | port.conf | /etc/apache2/port.conf
 
-
+Molemmat palvelimet käyttävät oletus http (80) ja https (443) portteja
 
 
 
