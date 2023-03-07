@@ -21,6 +21,57 @@ proxy_pass | uudelleenohjauskomento välityspalvelinlohkoon
 
 Seuraavassa esimerkissä on määritelty taustajärjestelmiksi kaksi palvelinta joiden `geo`-hakemistosta löytyvät Rasekon 3D-karttatiedot:
 
+```
+user www-data;
+worker_processes auto;
+pid /run/nginx.pid;
+include /etc/nginx/modules-enabled/*.conf;
+
+events {
+	worker_connections 768;
+	# multi_accept on;
+}
+
+http {
+	sendfile on;
+	tcp_nopush on;
+	types_hash_max_size 2048;
+
+	include /etc/nginx/mime.types;
+	default_type application/octet-stream;
+
+	# SSL Settings
+	ssl_protocols TLSv1 TLSv1.1 TLSv1.2 TLSv1.3; # Dropping SSLv3, ref: POODLE
+	ssl_prefer_server_ciphers on;
+        
+        # Log settings
+	access_log /var/log/nginx/access.log;
+	error_log /var/log/nginx/error.log;
+
+	gzip on;
+
+	include /etc/nginx/conf.d/*.conf;
+	
+	# Backend server definitions
+	upstream backendserver {
+		server 192.168.192.65:8080;
+		server 192.168.192.70:8080;
+	}
+
+	# Server definitions
+	server {
+		listen 80;
+		root /var/www/sysmaintenance;
+	
+		# Redirect to backend servers from /geo
+		location /geo {
+			proxy_pass http://backendserver/geo;
+		}
+	}
+}
+
+```
+
 ## Taustapalvelimet
 Kuormituksen tasausta varten luotiin 2 kpl Apache 2 -webpalvelimia. Ensimmäisessä palvelimessa käyttöjärjestelmänä on Debian 11 ja toisessa Linux Mint 21 Vanessa. Apache 2 -palvelinten konfiguraatiotiedostojen ja www root -hakemistojen polut ilmenevät seuraavasta taulukosta:
 
