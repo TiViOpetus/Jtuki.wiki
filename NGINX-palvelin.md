@@ -54,7 +54,7 @@ http {
 
         # Ohjaus taustapalvelimille, jos url-osoitteessa on geo-hakemisto
         location /geo {
-            proxy_pass http://backendserver;
+            proxy_pass http://backendserver/geo;
         }
     }
 }
