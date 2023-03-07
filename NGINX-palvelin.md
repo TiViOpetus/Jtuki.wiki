@@ -115,7 +115,7 @@ Tomcat-pääkäyttöä varten on tehty seuraava lisäys `/opt/tomcat/conf/tomcat
 <role rolename="manager"/>
 <role rolename="manager-gui"/>
 
-<user username="mikav" password="Q2werty" roles="admin-gui", "manager-gui"/>
+<user username="mikav" password="Q2werty" roles="admin,admin-gui,manager,manager-gui"/>
 
 ```
 
