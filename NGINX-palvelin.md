@@ -29,14 +29,12 @@ include /etc/nginx/modules-enabled/*.conf;
 
 events {
 	worker_connections 768;
-	# multi_accept on;
 }
 
 http {
 	sendfile on;
 	tcp_nopush on;
 	types_hash_max_size 2048;
-
 	include /etc/nginx/mime.types;
 	default_type application/octet-stream;
 
@@ -49,7 +47,6 @@ http {
 	error_log /var/log/nginx/error.log;
 
 	gzip on;
-
 	include /etc/nginx/conf.d/*.conf;
 	
 	# Backend server definitions
