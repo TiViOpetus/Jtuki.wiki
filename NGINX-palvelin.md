@@ -107,5 +107,15 @@ Koska TCP-portti 8080 on jo Apache2-palvelimen käytössä, portiksi muutetaan 8
                connectionTimeout="20000"
                redirectPort="8443" />
 ```
+Tomcat-pääkäyttöä varten on tehty seuraava lisäys `/opt/tomcat/conf/tomcat-users.xml`-tiedostoon:
 
+```
+<role rolename="admin"/>
+<role rolename="admin-gui"/>
+<role rolename="manager"/>
+<role rolename="manager-gui"/>
+
+<user username="mikav" password="Q2werty" roles="admin-gui", "manager-gui"/>
+
+```
 
