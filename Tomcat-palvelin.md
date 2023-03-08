@@ -4,6 +4,7 @@ Apache on luonut Java-sovelluksia tukevan Tomcat web-palvelimen. Sen suosio on v
 ## GeoServer
 Paikkatietojen jakamiseen ja karttojen katseluun käytetään usein GeoServer-palvelinta. Sen voi asentaa suoraan tai lisätä sen Tomcat-sovelluksena. Seuraavassa esimerkissä on asennusohje Tomcat 9-palvelimeen.
 
+> :warning: Ohje on Ubuntu-asennusta varten. Java:n asennukseen liittyvät ohjeet täytyy soveltaa käyttöjärjestelmäkohtaisesti.
 
 Java-ympäristö
 
@@ -13,7 +14,7 @@ https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.
 
 Käytössä oleva versio on 8.0.212
 
-Ympäristön asentamista varten luodaan hakemisto /usr/lib/jvm, johon asennuspaketti puretaan.
+Ympäristön asentamista varten luodaan hakemisto `/usr/lib/jvm`, johon asennuspaketti puretaan.
 
 ```
     sudo tar -xvzf ~/Downloads/jdk-8u212-linux-x64.tar.gz
