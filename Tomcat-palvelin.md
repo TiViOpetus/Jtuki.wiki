@@ -19,7 +19,7 @@ Ympäristön asentamista varten luodaan hakemisto /usr/lib/jvm, johon asennuspak
     sudo tar -xvzf ~/Downloads/jdk-8u212-linux-x64.tar.gz
 ```
 
-Purkamisen jälkeen määritellään ympäristömuuttujat viittaamaan JDK:n hakemistoihin tiedostossa /etc/environment.
+Purkamisen jälkeen määritellään ympäristömuuttujat viittaamaan JDK:n hakemistoihin tiedostossa `/etc/environment`.
 
 
 ````    PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:usr/lib/jvm/jdk1.8.0_212/bin:usr/lib/jvm/jdk1.8.0_212/db/bin:usr/lib/jvm/jdk1.8.0_212/jre/bin"
