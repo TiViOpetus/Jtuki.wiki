@@ -52,6 +52,8 @@ Tomcat-palvelimen asennus
 
 Palvelimen uusin versio asennushetkellä on 9.0.19 ja se tukee edelleen java 8 -versiota. Sen voi ladata wget-komennolla tilapäishakemistoon ja purkaa asennuspaketin opt-hakemistoon. Lisäksi luodaan symbolinen linkki päivityksiä varten:
 
+> :warning: Tomcat:n version pitää olla 9.x, koska uudemmissa versioissa on eri Java-moottori, joka ei tue GeoServer:n war-pakettia. Muista myös tarkistaa asennushakemiston polku! Siina ei nykyisin välttämättä ole esimerkin rakennetta.
+
 ```
     wget http://www-eu.apache.org/dist/tomcat/tomcat-9/v9.0.19/bin/apache-tomcat-9.0.19.tar.gz -P /tmp
     sudo tar xf /tmp/apache-tomcat-9*.tar.gz -C /opt/tomcat
