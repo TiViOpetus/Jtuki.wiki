@@ -6,7 +6,7 @@ Paikkatietojen jakamiseen ja karttojen katseluun käytetään usein GeoServer-pa
 ## Tomcat-server
 Palvelimen tarvitsema Java-versio asennetaan komennolla: `sudo apt install default-jdk`
 Seuraavaksi asennetaan varsinainen Tomcat-palvelin komennolla: `sudo apt install tomcat9 -y`
-Palvelua varten luodaan käyttäjäryhmä`**tomcat9**: `sudo groupadd tomcat9` ja lisätään käyttäjä **tomcat9** ja lisätään tunnus ryhmään komennolla: `sudo useradd -s /bin/false -g tomcat9 -d /etc/tomcat9 tomcat9`. Kun käyttäjä on luotu ja lisätty ryhmään käynnistetään palvelu komennolla `sudo systemctl start tomcat9`. 
+Palvelua varten luodaan käyttäjäryhmä **tomcat9**: `sudo groupadd tomcat9` ja lisätään käyttäjä **tomcat9** ja lisätään tunnus ryhmään komennolla: `sudo useradd -s /bin/false -g tomcat9 -d /etc/tomcat9 tomcat9`. Kun käyttäjä on luotu ja lisätty ryhmään käynnistetään palvelu komennolla `sudo systemctl start tomcat9`. 
 
 Hallintaa ja pääkäyttöä varten luodaan tarvittavat roolit ja annetaan ne sopivalle käyttäjätunnukselle. Se tapahtuu muokkaamalla `tomcat-users.xml`-tiedostoa komennolla `sudo nano /etc/tomcat9/tomcat-users.xml`. Tiedostoon tehdään seuraava lisäys:
 
