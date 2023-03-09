@@ -25,7 +25,7 @@ Tässä versiossa pääkäyttösivujen komponentit asennetaan erikseen komenlloa
 Tämän jälkeen voi avata hallintaistunnon osoitteesta: `localhost:8080/manager/html`.
 
 ## Geoserver
-Geoserver on Java-servelet-pohjainen palvelin erilaisten karttojen tallentamiseen web-pohjaiseen esittämiseen. Sen voi ladata **war**-tiedostona osoitteesta https://geoserver.org/release/maintain/ ja purakaa Tomcat-palvelimen `/var/lib/tomcat9/webapps`-hakemistoon. Tiedosto tulee **zip**-pakattuna, koska sitä käytetään myös Windows-pohjaisissa Tomcat-palvelimissa. Debianiss ei ole vakiona `unzip`-sovellusta, vaan se on ensin asennettava komennolla `sudo apt install unzip`. Purkaminen pitää suorittaa pääkäyttöoikuksin: `sudo unzip geoserver-2.21.4-war.zip *.war -d /var/lib/tomcat9/webapps`. 
+Geoserver on Java-servelet-pohjainen palvelin erilaisten karttojen tallentamiseen web-pohjaiseen esittämiseen. Sen voi ladata **war**-tiedostona osoitteesta https://geoserver.org/release/maintain/ ja purakaa Tomcat-palvelimen `/var/lib/tomcat9/webapps`-hakemistoon. Tiedosto tulee **zip**-pakattuna, koska sitä käytetään myös Windows-pohjaisissa Tomcat-palvelimissa. Debianissa ei ole vakiona `unzip`-sovellusta, vaan se on ensin asennettava komennolla `sudo apt install unzip`. Purkaminen pitää suorittaa pääkäyttöoikuksin: `sudo unzip geoserver-2.21.4-war.zip *.war -d /var/lib/tomcat9/webapps`. 
 
 Tämä saattaa kestää jonkin aikaa. Sovellus voidaan avata osoitteesta `localhost:8080/geoserver`
 
