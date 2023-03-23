@@ -12,4 +12,4 @@ Trillium Notes -palvelinta käytetään docker-kontin kautta. Trilium käyttää
 
 ### Asennus
 Trilium Notes -palvelimen image asennetaan komennolla `docker pull zadam/trilium`.
-Siitä luodaan kontti komennolla `docker run -p 9000:8080 trilium`
+Siitä luodaan kontti komennolla `docker run -p 9000:8080 zadam/trilium`
