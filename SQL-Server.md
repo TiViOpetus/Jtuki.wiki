@@ -9,7 +9,7 @@ Järjestelmään lisättiin Windows 2022-palvelin, johon asennettiin SQL Server 
 `C:\'Program Files\Microsoft SQL Server'MSAS15.MSSQLSERVER\OLAP\Data` | Analysis Service datahakemisto
 `C:\'Program Files\Microsoft SQL Server'MSAS15.MSSQLSERVER\OLAP\Backup` | Analysis Service varmistukset
 
-SQL Server -palveluita varten luotiin seuraavat käyttäjätunnukset, joiden salasana on Q2werty
+SQL Server -palveluita varten luotiin AD:n hakemistopalveluun seuraavat käyttäjätunnukset, joiden salasana on Q2werty
 * SQL Agent
 * SQL Analysis Service
 * SQL Integration Service
