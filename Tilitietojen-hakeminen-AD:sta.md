@@ -1,6 +1,24 @@
 # Powershell tilitietojen lukemisessa
 
-AD:n sisältämiä käyttäjätunnuksia voidaan tuoda esimerkiksi tietokantapalvelimen työntekijätiedoiksi. Tuonnin voi tehdä AD:n graafisesta käyttöliittymästä tai Powershell-skriptien avulla. Seuraavassa esimerkissä suodatetaan tilitietoja. Suodatukset eivät aina toimi aivan suoraviivaisesti, joten esimerkit kannattaa tallentaa myöhempää käyttöä varten.
+AD:n sisältämiä käyttäjätunnuksia voidaan tuoda esimerkiksi tietokantapalvelimen työntekijätiedoiksi. Tuonnin voi tehdä AD:n graafisesta käyttöliittymästä tai Powershell-skriptien avulla. Tyypillinen käyttäjätieto Powershell-ikkunassa näyttää seuraavalta: 
+
+```
+DistinguishedName : CN=Assi Kalma,CN=Users,DC=sysmaintenance,DC=intra
+Enabled           : True
+GivenName         : Assi
+Name              : Assi Kalma
+ObjectClass       : user
+ObjectGUID        : eb8cd1a2-1c0e-4215-9fac-caa6b3d75b46
+SamAccountName    : assi.kalma
+SID               : S-1-5-21-337778151-2977362420-373259442-2602
+Surname           : Kalma
+UserPrincipalName : assi.kalma@sysmaintenance.intra
+```
+Käyttäjä objektin sisältämien tietoja tietotyypit saa selville putkittamalla `Get-ADUser -Filter *` komennon `Get-Member`-komennolle. Lyhenntettynä komento näyttää seuraavalta `Get-ADUser -Filter * | GM`, jossa `GM` on `Get-Member`-komennon alias.
+
+Seuraavassa esimerkissä suodatetaan tilitietoja. Suodatukset eivät aina toimi aivan suoraviivaisesti, joten esimerkit kannattaa tallentaa myöhempää käyttöä varten.
+
+
 
 ```powershell
 # Suodatetaan ei-aktiiviset tilit Filter-parametrin avulla
