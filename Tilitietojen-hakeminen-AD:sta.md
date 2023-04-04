@@ -37,5 +37,6 @@ Get-ADUser -Filter * -SearchBase "CN=Managed Service Accounts,DC=sysmaintenance,
 Get-ADUser -Filter * -SearchBase "CN=Users,DC=sysmaintenance,DC=intra"
 
 # Haetaan User-hakemiston käytössä olevat käyttäjätunnukset
-Get-ADUser -Filter "Enabled -eq 'true'" -SearchBase "CN=Users,DC=sysmaintenance,DC=intra"
+Get-ADUser -Filter * -SearchBase "CN=Users,DC=sysmaintenance,DC=intra"
 ```
+> Huomaa, että `-Filter`-parametria käytettäessä suodatin on merkkijono, jossa on ominaisuuden nimi `Enabled`, vertailuoperaattori `-eq` ja arvo, joka on merkkijono `'true'`. Tästä syystä tarvitaan kahdet erilaiset lainausmerkit: `Get-ADUser -Filter "Enabled -eq 'false'"`. `Where-Object`-komennossa käytetään taas vakiota `$true`(tosi). Powershell-syntaksi ja komentojen toiminta ei ole koskaan ollut erityisen johdonmukaista, joten dokumentaation lukeminen ja esimerkkien huolellinen kopiointi on tarpeen.
