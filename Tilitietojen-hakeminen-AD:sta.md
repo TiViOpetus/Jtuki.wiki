@@ -1,4 +1,6 @@
-# AD:n sisältämiä käyttäjätunnuksia voidaan tuoda esimerkiksi tietokantapalvelimen työntekijätiedoiksi. Tuonnin voi tehdä AD:n graafisesta käyttöliittymästä tai Powershell-skriptien avulla. Seuraavassa esimerkissä suodatetaan tilitietoja. Suodatukset eivät aina toimi aivan suoraviivaisesti, joten esimerkit kannattaa tallentaa myöhempää käyttöä varten.
+# Powershell tilitietojen lukemisessa
+
+AD:n sisältämiä käyttäjätunnuksia voidaan tuoda esimerkiksi tietokantapalvelimen työntekijätiedoiksi. Tuonnin voi tehdä AD:n graafisesta käyttöliittymästä tai Powershell-skriptien avulla. Seuraavassa esimerkissä suodatetaan tilitietoja. Suodatukset eivät aina toimi aivan suoraviivaisesti, joten esimerkit kannattaa tallentaa myöhempää käyttöä varten.
 
 ```powershell
 # Suodatetaan ei-aktiiviset tilit Filter-parametrin avulla
