@@ -14,7 +14,7 @@ SID               : S-1-5-21-337778151-2977362420-373259442-2602
 Surname           : Kalma
 UserPrincipalName : assi.kalma@sysmaintenance.intra
 ```
-Käyttäjä objektin sisältämien tietoja tietotyypit saa selville putkittamalla `Get-ADUser -Filter *` komennon `Get-Member`-komennolle. Lyhenntettynä komento näyttää seuraavalta `Get-ADUser -Filter * | GM`, jossa `GM` on `Get-Member`-komennon alias.
+Käyttäjäobjektin sisältämien tietoja tietotyypit saa selville putkittamalla `Get-ADUser -Filter *` komennon `Get-Member`-komennolle. Lyhennettynä komento näyttää seuraavalta `Get-ADUser -Filter * | GM`, jossa `GM` on `Get-Member`-komennon alias.
 
 Seuraavassa esimerkissä suodatetaan tilitietoja. Suodatukset eivät aina toimi aivan suoraviivaisesti, joten esimerkit kannattaa tallentaa myöhempää käyttöä varten.
 
