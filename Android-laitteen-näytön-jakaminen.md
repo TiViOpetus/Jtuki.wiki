@@ -1,0 +1,2 @@
+# SCRPY-sovellus
+Sovelluksen avulla voi jakaa Android-laitteen näytön Windows-laitteelle. Ohje löytyy täältä [täältä](https://paper.dropbox.com/doc/Android-laitteen-nayton-peilaus-PC-koneeseen--B14ERqcQpyzYVmwQ8HiEKj4SAQ-zuBHumKhDtZwLO3re0Z9o)
