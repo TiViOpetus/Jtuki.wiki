@@ -40,3 +40,42 @@ Get-ADUser -Filter * -SearchBase "CN=Users,DC=sysmaintenance,DC=intra"
 Get-ADUser -Filter "Enabled -eq 'true'" -SearchBase "CN=Users,DC=sysmaintenance,DC=intra"
 ```
 > Huomaa, että `-Filter`-parametria käytettäessä suodatin on merkkijono, jossa on ominaisuuden nimi `Enabled`, vertailuoperaattori `-eq` ja arvo, joka on merkkijono `'true'`. Tästä syystä tarvitaan kahdet erilaiset lainausmerkit: `Get-ADUser -Filter "Enabled -eq 'false'"`. `Where-Object`-komennossa käytetään taas vakiota `$true`(tosi). Powershell-syntaksi ja komentojen toiminta ei ole koskaan ollut erityisen johdonmukaista, joten dokumentaation lukeminen ja esimerkkien huolellinen kopiointi on tarpeen. Listan käytössä olevista vertailuoperaattoreista löydät [täältä](https://github.com/MikaVainio/Powershell/wiki/2.-Skriptien-kirjoittaminen#matemaattiset-vertailuoperaattorit).
+
+## Omien objektien luonti
+Joskus on helpointa luoda uusia objekteja ja tallenttaa tiedot niiden avulla SQL Serveriin. Kun tallennetaan useamman objektin tietoja samalla kertaa, objektit tallennetaan ns. vektoriin (array). Seuraavassa esimerkissä tallennetaan käyttäjän nimitiedot AD:sta tekstitiedostoon.
+
+```powershell
+# Haetaan aktiiviset käyttäjätunnukset, jotka eivät ole palvelutunnuksia
+
+# Muuttujat, näiden avulla määritellään, mitä haetaan ja mihin tallennetaan
+$Base = "CN=Users,DC=sysmaintenance,DC=intra"
+$OutPutFile = "C:\Users\mika.vainio.adm\Documents\tyontekijat.csv"
+
+# Haetaan tiedot ja tallennetaan ne tiedostoon
+$UserAccounts = Get-ADUser -Filter "Enabled -eq 'true'" -SearchBase $Base
+
+# Määritellään uusi työntekijäluokka, SQL Serveriin siirtoa varten
+class Worker 
+{
+    [string]$Etunimi
+    [string]$Sukunimi
+}
+
+# Luodaan tyhjä vektori olioiden tallentamiseen
+$Results = @()
+
+# Luetaan silmukassa kaikki käyttäjätilitiedot
+foreach ($UserAccount in $UserAccounts)
+{
+    $Worker = [Worker]::new()
+    $Worker.Etunimi = $UserAccount.GivenName
+    $Worker.Sukunimi = $UserAccount.Surname
+    $Results = $Results + $Worker
+}
+
+# Kun kaikki on luettu, tallennetaan oliot tiedostoon
+$Results | Export-Csv -Path $OutPutFile -Delimiter ";" -Encoding Unicode
+
+# Ilmoitetaan, kun kaikki on valmista
+Write-Warning -Message "Käyttäjät tallennettu tidostoon $OutputFile"
+```
