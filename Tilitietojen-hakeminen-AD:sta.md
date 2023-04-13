@@ -81,3 +81,49 @@ Write-Warning -Message "Käyttäjät tallennettu tidostoon $OutputFile"
 ```
 
 Komento `Get-ADUser - Filter *` hakee käyttäjän perustiedot: nimet ja käyttäjätunnukset sekä tilin aktiivisuustiedon. Jos tarvitaan muita tietoja lisätään `-Properties`-parametri. Sille voi antaa luettelon halutuista ominaisuuksista tyyliin `-Properties 'ominaisuus1', 'ominaisuus2'` Jos halutaan kaikki AD:n tukemat ominaisuudet parametriksi annetaan `-Properties *`. Putkittamalla tulokset `Get-Member`-komennolle saa selville ominaisuuksien nimet. Ne eivät aina ole saman nimisiä, kuin graafisessa käyttöliittymässä.
+
+Seuraavassa esimerkissä luetaan käyttäjän nimi- ja työ-tiedot:
+
+```powershell
+# Haetaan aktiiviset käyttäjätunnukset, jotka eivät ole palvelutunnuksia
+
+# Muuttujat, näiden avulla määritellään, mitä haetaan ja mihin tallennetaan
+$Base = "CN=Users,DC=sysmaintenance,DC=intra" # 
+$OutPutFile = "C:\Users\mika.vainio.adm\Documents\laajennettutyontekijat.csv"  
+$AdditionalProperties = 'Office', 'OfficePhone'
+
+# Haetaan tiedot ja tallennetaan ne tiedostoon
+$UserAccounts = Get-ADUser -Filter "Enabled -eq 'true'" -Properties $AdditionalProperties   -SearchBase $Base
+
+# Määritellään uusi työntekijäluokka, SQL Serveriin siirtoa varten
+class Worker 
+{
+    [string]$Etunimi
+    [string]$Sukunimi
+    [string]$Tyohuone
+    [string]$Puhelin
+}
+
+# Luodaan tyhjä vektori olioiden tallentamiseen
+$Results = @()
+
+# Luetaan silmukassa kaikki käyttäjätilitiedot ja luodaan uusi objetki
+foreach ($UserAccount in $UserAccounts)
+{
+    $Worker = [Worker]::new()
+    $Worker.Etunimi = $UserAccount.GivenName
+    $Worker.Sukunimi = $UserAccount.Surname
+    $Worker.Tyohuone = $UserAccount.Office
+    $Worker.Puhelin = $UserAccount.OfficePhone
+
+    # Lisätään uusi objekti tulosvektoriin
+    $Results = $Results + $Worker
+}
+
+
+# Kun kaikki on luettu, tallennetaan oliot tiedostoon
+$Results | Export-Csv -Path $OutPutFile -Delimiter ";" -Encoding Unicode
+
+# Ilmoitetaan, kun kaikki on valmista
+Write-Warning -Message "Käyttäjät tallennettu tidostoon $OutputFile"
+```
