@@ -150,12 +150,12 @@ $CsvTiedosto = Read-Host -Prompt "Anna tidoston nimi"
 # Luodaan polku tiedostoon ja luetaan CSV-tiedosto objektilistaan
 $ListanPolku = $Polku + $CsvTiedosto
 $Lista = Import-Csv -Path $ListanPolku -Delimiter ";" -Encoding Default
-
+$Määrä = $Lista.Count
 # Määritellään käyttäjän ensimmäinen salasana
 $Salasana = ConvertTo-SecureString -String "Q2werty" -AsPlainText -Force
 
 # Putkitetaan lista New-ADUser-komennolle
 $Lista | New-ADUser -AccountPassword $Salasana -Enabled 1 -ChangePasswordAtLogon 1
 
-Write-Warning -Message "Luotiin uusia käyttäjiä $Lista.count"
+Write-Warning -Message "Luotiin uusia käyttäjiä $Määrä"
 ```
