@@ -66,3 +66,16 @@ REVERT;
 -- Palataan takaisin pääkäyttäjäksi
 REVERT;
 ```
+## Käyttöoikeuksien määritteleminen
+SQL Server mahdollistaa käyttöoikeuksien myöntämisen lukuisilla eri tavoilla ja niiden yhdistelmillä. Seuraavassa taulukossa on tärkeimmät termit:
+
+| Termi | Selitys |
+|---|---|
+Principal | Entiteetti, jolle annetaan käyttöoikeuksia
+Securable | Tietokantobjekti jota käyttöoikudet koskevat
+Login | Tietokantapalvelintason (instance) käyttäjätunnus
+User | Tietokantatason (database) käyttäjätunnus
+Server role | Palvelintason (instance) käyttäjäryhmä
+Database role | Tietokantatason (database) käyttäjäryhmä
+Owner | Käyttäjä tai käyttäjäryhmä, jolla on täydet oikeudet entiteetin tai objektin muokkaamiseen
+Schema | Nimi-avaruus (skeema), johon tietokantobjekteja tallennetaan
