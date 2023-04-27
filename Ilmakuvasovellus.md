@@ -1,33 +1,30 @@
-#Ortokuvien tallennusjärjestelmä
+# Ortokuvien tallennusjärjestelmä
 
-Rasekon kiinteistönhoitajaopiskelijat tarvitsevat ilmakuvakarttapalvelun. He kuvaavat droonin avulla mm. kattorakenteita ja etsivät niistä imfrapunakameran avulla lämpövuotoja ja kosteusvaurioita. Tarkoituksena on luoda järjestelmä, johon voidaan tallentaa oikaistuja ilmakuvia eli ns. ortokuvia ja verrata eri vuosina otettuja kuvia keskenään.
+Rasekon kiinteistönhoitajaopiskelijat tarvitsevat ilmakuvakarttapalvelun. He kuvaavat droonin avulla mm. kattorakenteita ja etsivät niistä ifrapunakameran avulla lämpövuotoja ja kosteusvaurioita. Tarkoituksena on luoda järjestelmä, johon voidaan tallentaa oikaistuja ilmakuvia eli ns. ortokuvia ja verrata eri vuosina otettuja kuvia keskenään.
 
 Toteutukseen tarvitaan:
 
 1. Palvelin, johon tallennetaan ilmakuvat ja tarvittavat kartta-aineistot tai asemapiirrokset
 2. Palvelin, jonka avulla voidaan prosessoida ilmakuvat ortokuviksi tai korkeusmalleiksi. Ilmakuvista tuotetaan sekä pintamalleja (Digital Surface Model, DSM) että maastomalleja (Digital Terrain Model, DTM).
 
-Dockeriin graafinen käyttöliittymä Windows Työasema jolla otetaan kiinni dockeriin ja ilmakuvatietokantoihin.
+## Työkalut
+Ilmakuvien prosessointiin käytetään **WebODM**-sovellusta. Sitä käytetään **Docker**-sovelluksena. Asennustiimi voi vapaasti päättää, mille alustalle WebODM asennetaan. Ilmakuvien prosessointia varten tehdään oma työasema. Karttojen ja piirustusten käsittelyä varten tehdään toinen työasem, johon asennetaan **QGIS**-ohjelmiston uusin LTR-versio. Dockeriin halutaan myös graafinen käyttöliittymä 
 
-webodm
+## WebODM
+Sovelluksen sivut löytyvät osoitteesta:
+https://www.opendronemap.org
 
-https://www.opendronemap.org/webodm/download/ docker image webodm
+## Palvelimet ja palvelut
 
-Ilmakuvakanta, johon laitetaan ilmakuvat jotka otetaan Rasekon dronella. Järjestelmä tulee kiinteistöhoitajatutkinnon opiskelijoiden käyttöön.
+Windows Server ja AD-palvelut käyttäjien hallintaan
+Palvelin WebODM-sovellusta varten
+Palvelin paikkatietojen käsittelyyn PostgreSQL ja Postgis
+Palvelin paikkatietojen käsittelyyn Microsoft SQL Server
 
-Palvelimet
-Windows Server
+## Työasemat
 
-AD-palvelut
-Ubuntu 1
-
-Docker
-Graafinen käyttöliittymä Dockeriin
-Dockerin konttiin WebODM https://docs.webodm.org/#introduction
-Ubuntu 2
-
-PostgreSQL
-Postgis
-w10
-
-Qgis, pgAdmin
+Työasemia varten luodaan seuraavat mallikoneet:
+* Ilmakuvien oikaisutyöasema WebODM-käyttäjille
+* Karttatyöasema QGIS-käyttäjille
+* Tietokantojen ylläpitäjän työsema PostgreSQL- ja SQL Server -palvelimille
+* Työasema käyttäjien ylläpitoon
