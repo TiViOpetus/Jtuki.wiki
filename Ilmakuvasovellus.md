@@ -8,7 +8,7 @@ Toteutukseen tarvitaan:
 2. Palvelin, jonka avulla voidaan prosessoida ilmakuvat ortokuviksi tai korkeusmalleiksi. Ilmakuvista tuotetaan sekä pintamalleja (Digital Surface Model, DSM) että maastomalleja (Digital Terrain Model, DTM).
 
 ## Työkalut
-Ilmakuvien prosessointiin käytetään **WebODM**-sovellusta. Sitä käytetään **Docker**-sovelluksena. Asennustiimi voi vapaasti päättää, mille alustalle WebODM asennetaan. Ilmakuvien prosessointia varten tehdään oma työasema. Karttojen ja piirustusten käsittelyä varten tehdään toinen työasem, johon asennetaan **QGIS**-ohjelmiston uusin LTR-versio. Dockeriin halutaan myös graafinen käyttöliittymä 
+Ilmakuvien prosessointiin käytetään **WebODM**-sovellusta. Sitä ajetaan **Docker**-sovelluksena. Asennustiimi voi vapaasti päättää, mille alustalle WebODM asennetaan. Ilmakuvien prosessointia varten tehdään oma työasema. Karttojen ja piirustusten käsittelyä varten tehdään toinen työasem, johon asennetaan **QGIS**-ohjelmiston uusin LTR-versio. Dockeriin halutaan myös graafinen käyttöliittymä 
 
 ## WebODM
 Sovelluksen sivut löytyvät osoitteesta:
