@@ -15,11 +15,11 @@ Sovelluksen sivut löytyvät osoitteesta:
 https://www.opendronemap.org
 
 ## Palvelimet ja palvelut
-
-Windows Server ja AD-palvelut käyttäjien hallintaan
-Palvelin WebODM-sovellusta varten
-Palvelin paikkatietojen käsittelyyn PostgreSQL ja Postgis
-Palvelin paikkatietojen käsittelyyn Microsoft SQL Server
+Kuvajärjestelmää varten luodaan oma toimialue ja sille käyttäjätietokanta. Toimialueeseen liitetään työasemat ja Windows-pohjaiset tietokoneet.
+* Windows Server ja AD-palvelut käyttäjien hallintaan
+* Palvelin WebODM-sovellusta varten
+* Palvelin paikkatietojen käsittelyyn PostgreSQL ja Postgis
+* Palvelin paikkatietojen käsittelyyn Microsoft SQL Server
 
 ## Työasemat
 
@@ -35,3 +35,5 @@ Ylläpitotehtävien automatisoimiseksi tehdään seuraavat skriptit
 
 * Käyttäjien luominen Excel-taulukon pohjalta
 * Windows-käyttäjien lisääminen SQL Serveriin AD:sta tuodun CSV-tiedoston pohjalta
+
+> 💡 Arvosanaan vaikuttavat olennaisesti dokumentoinnin taso ja omat ratkaisut käyttäjäkokemuksen parantamiseksi. Kannattaa miettiä, mitä aputyökaluja voisi asentaa työasemiin tai palvelimiin helpottamaan niiden käyttöä.
