@@ -28,3 +28,10 @@ Työasemia varten luodaan seuraavat mallikoneet:
 * Karttatyöasema QGIS-käyttäjille
 * Tietokantojen ylläpitäjän työsema PostgreSQL- ja SQL Server -palvelimille
 * Työasema käyttäjien ylläpitoon
+
+## Automaatio
+
+Ylläpitotehtävien automatisoimiseksi tehdään seuraavat skriptit
+
+* Käyttäjien luominen Excel-taulukon pohjalta
+* Windows-käyttäjien lisääminen SQL Serveriin AD:sta tuodun CSV-tiedoston pohjalta
