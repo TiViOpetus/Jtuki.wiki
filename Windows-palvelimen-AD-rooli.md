@@ -23,7 +23,7 @@ Ensimmäisen AD-palvelimen konfiguraatio voidaan tehdä uudelleen powershell-kom
 Ensimmäistä palvelinta asennettaessa luodaan metsä, jolloin Powershell-kometosovelmana on `Install-ADDSForest`. Kun metsä ja sitä hallitseva DC-kone on luotu, voidaan luoda lisää hakemistopalvelimia toimialueeseen. Ne tehdään seuraavasti:
 
 ```powershell
-# Lisätään uusi hallinta ja DNS-palvelin toimialueelle sysmaintenance.intra
+# Lisätään uusi hallinta- ja DNS-palvelin toimialueelle sysmaintenance.intra
 # =========================================================================
 
 Install-ADDSDomainController -DomainName sysmaintenance.intra -InstallDns
