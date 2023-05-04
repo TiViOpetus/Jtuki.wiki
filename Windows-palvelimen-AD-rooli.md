@@ -4,7 +4,7 @@ Yleensä asennus tehdään manuaalisesti lisäämällä palvelinroolit palvelime
 Roolien lisäämisen jälkeen kone muutetaan **Domain Controller** -palvelimeksi hallintasovelluksen **Promote to Domain Controller**-toiminnolla. Toiminto tuottaa Powershell-skriptin, jolla konfigurointi voidaan tehdä tarvittaessa uudelleen.
 
 # Automatisoitu asennus
-Tarvittaessa voidaan luoda lisää AD-palvelimia hyödyntämällä ensimmäisen palvelimen asennuksen yhteydessä luotua XML-tiedosto. Roolin lisäys tehdään pääkäyttäjänä Powerhell-komentosovelman avulla:
+Tarvittaessa voidaan luoda lisää AD-palvelimia hyödyntämällä ensimmäisen palvelimen asennuksen yhteydessä luotua XML-tiedostoa. Roolin lisäys tehdään pääkäyttäjänä Powerhell-komentosovelman avulla:
 
 ```powershell
 # AD-roolin ja hallintatyökalujen lisäys xml-tiedoston avulla
