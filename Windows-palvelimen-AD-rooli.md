@@ -18,4 +18,4 @@ AD-roolin asennuksen voisi myös tehdä ilman xml-tiedostoa:
 
 `Install-WindowsFeature AD-Domain-Services -IncludeManagementTools`
 
-Ensimmäisen AD-palvelin konfiguraatio voidaan tehdä uudelleen powershell-komennolla, ks. https://github.com/TiViOpetus/Jtuki/wiki#asennetut-roolit 
+Ensimmäisen AD-palvelimen konfiguraatio voidaan tehdä uudelleen powershell-komennolla, ks. https://github.com/TiViOpetus/Jtuki/wiki#asennetut-roolit 
