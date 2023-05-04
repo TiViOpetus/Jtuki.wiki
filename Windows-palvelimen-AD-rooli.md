@@ -19,3 +19,12 @@ AD-roolin asennuksen voisi myös tehdä ilman xml-tiedostoa:
 `Install-WindowsFeature AD-Domain-Services -IncludeManagementTools`
 
 Ensimmäisen AD-palvelimen konfiguraatio voidaan tehdä uudelleen powershell-komennolla, ks. https://github.com/TiViOpetus/Jtuki/wiki#asennetut-roolit 
+
+Ensimmäistä palvelinta asennettaessa luodaan metsä, jolloin Powershell-kometosovelmana on `Install-ADDSForest`. Kun metsä ja sitä hallitseva DC-kone on luotu, voidaan luoda lisää hakemistopalvelimia toimialueeseen. Ne tehdään seuraavasti:
+
+```powershell
+# Lisätään uusi hallinta ja DNS-palvelin toimialueelle sysmaintenance.intra
+# =========================================================================
+
+Install-ADDSDomainController -DomainName sysmaintenance.intra -InstallDns
+```
